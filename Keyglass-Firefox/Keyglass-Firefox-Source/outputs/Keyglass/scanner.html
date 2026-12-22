@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="icon48.png" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Website scanner · Keyglass</title>
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mast-inner">
+        <span class="brand"
+          ><img src="icon48.png" width="33" height="33" alt="" />Keyglass</span
+        ><span class="divider"></span><span class="workspace">Workspace</span>
+        <nav>
+          <button id="guide">
+            <svg
+              class="i"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 2v1" /></svg
+            >Badge guide</button
+          ><button id="settings">
+            <svg
+              class="i"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 7h8m4 0h4M4 17h3m4 0h9" />
+              <circle cx="14" cy="7" r="2" />
+              <circle cx="9" cy="17" r="2" /></svg
+            >Settings
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <canvas id="radar" aria-hidden="true"></canvas>
+        <div class="hero-inner">
+          <div class="eyebrow"><i></i> CONNECTION INSPECTOR</div>
+          <h1>Website scanner</h1>
+          <p>Check which websites use post-quantum key exchange.</p>
+        </div>
+      </section>
+      <div class="panels">
+        <section class="card input-card">
+          <div class="card-title">
+            <span class="tile"
+              ><svg
+                class="i"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="9" />
+                <ellipse cx="12" cy="12" rx="4" ry="9" />
+                <path d="M3 12h18" /></svg
+            ></span>
+            <h2>Scan websites</h2>
+          </div>
+          <label for="sites">Website list</label>
+          <p class="hint" id="hint">Enter one hostname or URL per line.</p>
+          <textarea
+            id="sites"
+            aria-describedby="hint"
+            spellcheck="false"
+            autocapitalize="off"
+            placeholder="example.com&#10;example.org&#10;example.net"
+          ></textarea>
+          <div class="input-foot">
+            <button class="plain" id="import">
+              <svg
+                class="i"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 15V3m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"
+                /></svg
+              >Import .txt</button
+            ><span class="mono" id="count">0 entries</span>
+          </div>
+          <input hidden id="listfile" type="file" accept=".txt,text/plain" />
+          <button id="run" class="primary">
+            <svg
+              class="i"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m13-5v4a1 1 0 0 1-1 1h-4M3 12h18"
+              /></svg
+            ><span>Run scan</span
+            ><svg
+              class="i"
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.65"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 12h15m-6-6 6 6-6 6" />
+            </svg>
+          </button>
+          <p class="message" role="status" id="message"></p>
+          <div class="privacy">
+            <span
+              ><svg
+                class="i"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="5" y="10" width="14" height="11" rx="2" />
+                <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" /></svg
+            ></span>
+            <div>
+              <b>Private by design</b>
+              <p>
+                Checks go directly to each site. Your list and results stay on
+                this device.
+              </p>
+            </div>
+          </div>
+        </section>
+        <section class="card results-card">
+          <div class="results-head">
+            <div class="card-title">
+              <span class="tile"
+                ><svg
+                  class="i"
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h6" /></svg
+              ></span>
+              <h2>Scan results</h2>
+            </div>
+            <button class="outline" id="export" disabled>
+              <svg
+                class="i"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M12 3v12m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"
+                /></svg
+              >Export CSV
+            </button>
+          </div>
+          <div class="metrics" aria-label="Filter results">
+            <button data-filter="green" aria-pressed="false">
+              <span class="metric-label"
+                ><i class="dot green"></i>Post-quantum</span
+              ><strong id="num-green">0</strong></button
+            ><button data-filter="yellow" aria-pressed="false">
+              <span class="metric-label"
+                ><i class="dot yellow"></i>Classical</span
+              ><strong id="num-yellow">0</strong></button
+            ><button data-filter="unknown" aria-pressed="false">
+              <span class="metric-label"
+                ><i class="dot unknown"></i>Unverified</span
+              ><strong id="num-unknown">0</strong>
+            </button>
+          </div>
+          <div class="table-head">
+            <span>Website</span><span>Key exchange</span>
+          </div>
+          <div id="rows"></div>
+          <div id="empty">
+            <div class="empty-art">
+              <svg
+                class="i"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m13-5v4a1 1 0 0 1-1 1h-4M3 12h18"
+                />
+              </svg>
+            </div>
+            <h3>No results yet</h3>
+            <p>Run a scan to see each website’s connection status.</p>
+          </div>
+          <div class="result-foot">
+            <span id="reportcount" aria-live="polite">0 websites</span
+            ><button class="plain" id="open">
+              <svg
+                class="i"
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.65"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h6" /></svg
+              >Open results file
+            </button>
+          </div>
+          <input hidden id="csvfile" type="file" accept=".csv,text/csv" />
+        </section>
+      </div>
+      <footer>
+        <span><i class="footer-mark"></i> Keyglass</span
+        ><span>Local connection tools</span>
+      </footer>
+    </main>
+    <dialog id="dialog">
+      <button class="close" aria-label="Close">
+        <svg
+          class="i"
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.65"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+      <section id="guideContent">
+        <h2>Badge guide</h2>
+        <div class="guide-row">
+          <span class="state green">PQ</span>
+          <div>
+            <b>Post-quantum</b>
+            <p>
+              A recognized hybrid post-quantum group protected this key
+              exchange.
+            </p>
+          </div>
+        </div>
+        <div class="guide-row">
+          <span class="state yellow">TLS</span>
+          <div>
+            <b>Classical</b>
+            <p>
+              This connection used a classical group. The website may negotiate
+              differently with another browser.
+            </p>
+          </div>
+        </div>
+        <div class="guide-row">
+          <span class="state unknown">?</span>
+          <div>
+            <b>Unverified</b>
+            <p>
+              The browser could not confirm the group. HTTP, certificate errors
+              and missing evidence appear here.
+            </p>
+          </div>
+        </div>
+        <p class="fine">
+          A green badge describes key exchange only. Phishing sites can use
+          post-quantum TLS too.
+        </p>
+      </section>
+      <section id="settingsContent">
+        <h2>Password protection</h2>
+        <label class="toggle"
+          ><span
+            ><b>Strict mode</b
+            ><small
+              >Require “Allow once” before typing on classical or unverified
+              connections.</small
+            ></span
+          ><input type="checkbox" id="strict" /><span class="switch"></span
+        ></label>
+        <p class="fine">
+          Allow once unlocks the current field until you leave it or reload the
+          page. The extension never reads password values.
+        </p>
+      </section>
+    </dialog>
+    <script src="core.js"></script>
+    <script src="scanner.js"></script>
+  </body>
+</html>
