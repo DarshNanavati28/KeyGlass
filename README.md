@@ -6,6 +6,12 @@ Keyglass shows whether your current website connection uses post-quantum key exc
 
 ## Install
 
+- [Install from Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/keyglass/bekjgccajdgkmooifnipnfdhmibknoak)
+- [Install from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/keyglass)
+
+### Install manually
+
+
 | Browser | Install from this repository |
 | --- | --- |
 | **Chrome, Edge, Brave** | Open `chrome://extensions`, `edge://extensions`, or `brave://extensions`. Enable **Developer mode**, select **Load unpacked**, and choose the [Keyglass-Chromium-Store](Keyglass-Chromium-Store/) folder containing `manifest.json`. |
